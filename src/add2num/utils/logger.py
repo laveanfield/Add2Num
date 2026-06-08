@@ -18,6 +18,6 @@ def get_logger(name: str) -> logging.Logger:
 
         logger.addHandler(handler)
         logger.addHandler(file_handler)
-        logger.setLevel(logging.INFO)
+        logger.setLevel(logging.DEBUG)
 
     return logger

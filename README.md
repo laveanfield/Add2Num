@@ -10,7 +10,10 @@ Add2Num/
 │   └── my_big_number.py      # class MyBigNumber
 ├── tests/
 │   └── test_add.py # Unit tests
+├── Makefile
 ├── README.md
+├── pyproject.toml
+├── requirements.txt
 └── add2num.log
 ```
 
@@ -25,14 +28,36 @@ Add2Num/
 git clone https://github.com/laveanfield/Add2Num
 ```
 
-## Chạy Unit Tests
+## Cài đặt và sử dụng
+Ở đây chúng ta sẽ test 3 phương pháp cộng hai số gồm sum, sum1, sum2 thì để lựa chọn test cho hàm sum nào thì ta sẽ set SUM_IMPL tương ứng sum đó trước lệnh command.
 
 ```bash
 cd Add2Num
 
-# Cách 1:
-python -m unittest discover -s tests -v
+python3 -m venv venv
 
-# Cách 2:
-python tests/test_add.py
+source venv/bin/activate
+```
+
+### Người dùng bình thường
+
+```bash
+pip install .
+
+add2num "999999999" "1"
+# → 1000000000
+```
+
+### Developer
+
+```bash
+pip install -e ".[dev]"
+
+# Chạy test
+SUM_IMPL=sum  python tests/test_add.py
+SUM_IMPL=sum1 python tests/test_add.py
+SUM_IMPL=sum2 python tests/test_add.py
+
+# Chạy coverage
+make coverage
 ```

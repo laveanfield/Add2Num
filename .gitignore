@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Test
+.coverage
+.coverage.*
+.pytest_cache/
+
+# Coverage
+htmlcov/
+ 
+# Log
+*.log
+ 
+# Virtual env
+.venv/
+venv/
+env/
+ 
+# IDE
+.vscode/
+.idea/
+ 
+# OS
+.DS_Store
+Thumbs.db
